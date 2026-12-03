@@ -28,7 +28,7 @@ def test_skill_carries_calling_and_secret_rules() -> None:
     text = (ROOT / "skills/promptli-comms/SKILL.md").read_text()
     parsed = frontmatter(text)
     assert parsed is not None and parsed[0]["name"] == "promptli-comms"
-    assert "AI assistant" in text and "9 AM and 9 PM IST" in text and "+91" in text
+    assert "AI assistant" in text and "9 AM and 9 PM IST" not in text and "outside_calling_hours" not in text
     assert "secrets" in text and "untrusted" in text
     for tool in ("reply_email", "send_text", "place_call", "schedule_call", "get_conversation"):
         assert f"`{tool}`" in text
